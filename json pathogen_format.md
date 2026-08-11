@@ -1,3 +1,8 @@
+
+## Pathogen information
+
+Dataset column `Pathogen_results` contains JSON-encoded data about pathogens. The JSON format is this:
+```js
 {
   "pcr": {
     // list of detected viruses, optional
@@ -5,32 +10,19 @@
     // list of detected bacteria, optional
     ?"bacteria": string[],
     // list of detected resistance markers, optional
-    ?"resistance": string[],
-    // PCR testing performed or not
-    "performed": boolean,
-    // list of PCR tests performed
-    "tests": string[]
+    ?"resistance": string[]
   },
-  "culture": {
-    // Culture testing performed or not
-    "performed": boolean,
-    // list of bacteria objects
-    "organisms": <bacteria>[]
-  }
+  // list of bacteria objects
+  "culture": <bacteria>[],
   // list of fungus objects
-  "fungal": {
-    // Culture testing performed or not
-    "performed": boolean,
-    // list of bacteria objects
-    "organisms": <fungus>[]
-  }
+  "fungal": <fungus>[]
 }
 
 bacteria = {
   "name": string,
   // number of colony-forming units
   "cfu": int,
-  // comma-separated list of resistance markers or `false`, or `'not-tested'`
+  // comma-separated list of resistance markers or `false`
   "resistance": false | string
 }
 
@@ -39,3 +31,5 @@ fungus = {
   // text representation of quantity: rare, few, moderate, many; or `NA` for `not available`
   "quantity": string
 }
+```
+**NB:** bacteria names and resistance markers are not normalized between PCR and culture results.
